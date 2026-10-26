@@ -2,7 +2,7 @@
 
 Basic SRT, WebVTT, TTML and cinema subtitle XML readers, explicit timing
 conversion, and a plain-text SMPTE SubtitleReel XML writer. JavaScript ES modules
-with no runtime dependencies. MIT licensed.
+with no runtime dependencies. Apache-2.0 licensed.
 
 ## Use
 
@@ -115,3 +115,9 @@ node examples/convert.js
 Fixtures are synthetic. Tests cover timing units, fractional-rate arithmetic,
 Unicode and literal text, XML rejection, unsupported timing, and a writer/reader
 round trip. See `LICENSE` and `NOTICE` for attribution.
+
+## Licence history
+
+Version 0.2.0 adopts Apache License 2.0 for this project. Earlier published
+versions through 0.1.0 retain their MIT licence. Third-party dependencies
+retain their own licences. See `LICENSE` and `NOTICE`.
