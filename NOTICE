@@ -1,0 +1,8 @@
+FilmProcessor Subtitle Tools
+Copyright (c) 2026 Psyché Tropes Limited.
+Basic format readers and timing expressions are adapted from FilmProcessor's
+subtitle utilities. The standalone API and plain-text XML writer are scoped to
+general-purpose format handling. No third-party implementation is vendored.
+Examples and fixtures are synthetic. The test-only XML parser retains its own
+licence in its separately installed package.
+Original source: https://github.com/filmprocessor/filmprocessor-subtitle-tools

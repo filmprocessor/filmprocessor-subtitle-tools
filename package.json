@@ -1,0 +1,36 @@
+{
+  "name": "@filmprocessor/subtitle-tools",
+  "version": "0.1.0",
+  "description": "Basic subtitle parsing, explicit timing conversion and plain cinema subtitle XML writing.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filmprocessor/filmprocessor-subtitle-tools.git"
+  },
+  "keywords": [
+    "subtitles",
+    "srt",
+    "webvtt",
+    "ttml",
+    "dcp",
+    "filmprocessor"
+  ]
+}
