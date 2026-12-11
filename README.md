@@ -61,6 +61,8 @@ const cues = parseTTML(
   whole frame index and positive integer time-code rate.
 - `generateDCSubtitleXML(options)`: basic plain-text SMPTE SubtitleReel XML.
   See the explicit inputs below and `examples/convert.js`.
+- `SubtitleFrameRateRequiredError`: the `Error` subclass thrown when a
+  frame-based time is parsed without a declared or supplied frame rate.
 
 ```js
 const xml = generateDCSubtitleXML({
@@ -115,6 +117,13 @@ node examples/convert.js
 Fixtures are synthetic. Tests cover timing units, fractional-rate arithmetic,
 Unicode and literal text, XML rejection, unsupported timing, and a writer/reader
 round trip. See `LICENSE` and `NOTICE` for attribution.
+
+## Development
+
+Run `npm ci`, then `npm run lint`, `npm run format:check` and `npm test`.
+`npm run format` applies the Prettier style. Type definitions sit beside the
+sources in `src/*.d.ts`, and `test/types.test.js` checks that they declare
+every export.
 
 ## Licence history
 
