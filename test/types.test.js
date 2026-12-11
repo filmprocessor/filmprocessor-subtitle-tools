@@ -2,8 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
 
+const ts = await import('typescript').then(
+  (module) => module.default,
+  (error) => {
+    if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+    return null;
+  },
+);
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const entries = Object.values(manifest.exports).map((entry) => ({
   module: new URL(`../${entry.default}`, import.meta.url),
@@ -27,6 +33,10 @@ function declaredValues(file) {
 
 for (const entry of entries) {
   test(`${entry.types.split('/').pop()} declares the module's exports`, async (t) => {
+    if (!ts) {
+      t.skip('typescript is not installed');
+      return;
+    }
     let exported;
     try {
       exported = Object.keys(await import(entry.module)).sort();
